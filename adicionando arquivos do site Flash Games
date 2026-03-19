@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#facc15">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Flash Games 2.0 | O Legado</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #facc15;
+            --accent: #ef4444;
+            --text-light: #000000;
+            --text-dim: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px var(--accent);
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 2px solid #000;
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            outline: none;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Nav */
+        nav {
+            background-color: var(--card-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: flex-start;
+            gap: 1rem;
+            border-bottom: 2px solid #000;
+            overflow-x: auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Estado Ativo das Abas */
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            border-color: #000;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Hero */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: #f8fafc;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+        }
+
+        .btn-cta {
+            padding: 0.8rem 2rem;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Grid */
+        main {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #000;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Botão de Like */
+        .like-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            background-color: #fff;
+            border: 2px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #ccc;
+            cursor: pointer;
+            z-index: 20;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .like-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .like-btn.liked {
+            color: var(--accent);
+            border-color: var(--accent);
+            animation: pulse-heart 0.3s ease;
+        }
+
+        @keyframes pulse-heart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Botão Voltar ao Topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary);
+            color: #000;
+            border: 2px solid #000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 90;
+            transition: transform 0.3s;
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        .back-to-top:hover { transform: scale(1.1); }
+
+        .btn-buy {
+            margin-top: auto;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            border: none;
+            color: #1a0b0b;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--accent);
+            color: black;
+        }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--accent);
+            color: #000;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-color);
+            padding: 3rem 5%;
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 2px solid #000;
+        }
+
+        .social-links {
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .newsletter input {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: none;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-bar {
+                max-width: 100%;
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top" style="display: flex; justify-content: space-between; width: 100%; align-items: center; max-width: 100%;">
+            <div class="logo">FLASH GAMES 2.0</div>
+        </div>
+        <div class="search-bar" style="width: 100%; margin-top: 10px;">
+            <input type="text" id="searchInput" placeholder="Buscar jogos...">
+        </div>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="filterCategory('todos')">Todos</button>
+        <button class="tab-btn" onclick="filterCategory('acao')">Ação</button>
+        <button class="tab-btn" onclick="filterCategory('aventura')">Aventura</button>
+        <button class="tab-btn" onclick="filterCategory('corrida')">Corrida</button>
+        <button class="tab-btn" onclick="filterCategory('puzzle')">Puzzle</button>
+        <button class="tab-btn" onclick="filterCategory('estrategia')">Estratégia</button>
+        <button class="tab-btn" onclick="filterCategory('luta')">Luta</button>
+        <button class="tab-btn" onclick="filterCategory('esportes')">Esportes</button>
+        <button class="tab-btn" onclick="filterCategory('tiro')">Tiro</button>
+        <button class="tab-btn" onclick="filterCategory('rpg')">RPG</button>
+    </nav>
+
+    <main style="min-height: 60vh;">
+        <div class="product-grid" id="productGrid">
+            <!-- Jogo 1: Mario (Aventura) -->
+            <article class="card" data-category="aventura">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="mario">♥</button>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Super Mario">
+                <div class="card-content">
+                    <span class="card-category">Aventura</span>
+                    <h3 class="card-title">Super Mario Bros</h3>
+                    <button class="btn-buy" onclick="playGame('mario')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 2: Geometry Dash (Puzzle/Ritmo) -->
+            <article class="card" data-category="puzzle">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="geo">♥</button>
+                <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Geometry Dash">
+                <div class="card-content">
+                    <span class="card-category">Puzzle</span>
+                    <h3 class="card-title">Geometry Dash</h3>
+                    <button class="btn-buy" onclick="playGame('geo')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 3: Flappy Bird (Ação) -->
+            <article class="card" data-category="acao">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="flappy">♥</button>
+                <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Flappy Bird">
+                <div class="card-content">
+                    <span class="card-category">Ação</span>
+                    <h3 class="card-title">Flappy Bird</h3>
+                    <button class="btn-buy" onclick="playGame('flappy')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 4: Kart Racing (Corrida) -->
+            <article class="card" data-category="corrida">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="kart">♥</button>
+                <img src="https://images.unsplash.com/photo-1599939571322-792a326991f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Kart Racing">
+                <div class="card-content">
+                    <span class="card-category">Corrida</span>
+                    <h3 class="card-title">Kart Racing 3D</h3>
+                    <button class="btn-buy" onclick="playGame('kart')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 5: Hextris (Puzzle) -->
+            <article class="card" data-category="puzzle">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="hextris">♥</button>
+                <img src="https://images.unsplash.com/photo-1632213702844-1e0606d7e08f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Hextris">
+                <div class="card-content">
+                    <span class="card-category">Puzzle</span>
+                    <h3 class="card-title">Hextris.io</h3>
+                    <button class="btn-buy" onclick="playGame('hextris')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 6: Minecraft (Estratégia/Aventura) -->
+            <article class="card" data-category="estrategia">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="minecraft">♥</button>
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Minecraft">
+                <div class="card-content">
+                    <span class="card-category">Estratégia</span>
+                    <h3 class="card-title">Paper Minecraft</h3>
+                    <button class="btn-buy" onclick="playGame('minecraft')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 7: Stickman (Luta) -->
+            <article class="card" data-category="luta">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="stickman">♥</button>
+                <img src="https://images.unsplash.com/photo-1611996575749-79a3a250f948?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Stickman Fighter">
+                <div class="card-content">
+                    <span class="card-category">Luta</span>
+                    <h3 class="card-title">Stickman Fighter</h3>
+                    <button class="btn-buy" onclick="playGame('stickman')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 8: Agario (Ação) -->
+            <article class="card" data-category="acao">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="agario">♥</button>
+                <img src="https://images.unsplash.com/photo-1505489435671-808107141796?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Agar.io">
+                <div class="card-content">
+                    <span class="card-category">Ação</span>
+                    <h3 class="card-title">Agar.io Clone</h3>
+                    <button class="btn-buy" onclick="playGame('agario')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 9: Pacman (Ação) -->
+            <article class="card" data-category="acao">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="pacman">♥</button>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Pacman">
+                <div class="card-content">
+                    <span class="card-category">Ação</span>
+                    <h3 class="card-title">Pacman Classic</h3>
+                    <button class="btn-buy" onclick="playGame('pacman')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 10: 2048 (Puzzle) -->
+            <article class="card" data-category="puzzle">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="game2048">♥</button>
+                <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="2048">
+                <div class="card-content">
+                    <span class="card-category">Puzzle</span>
+                    <h3 class="card-title">2048 Game</h3>
+                    <button class="btn-buy" onclick="playGame('game2048')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 11: Hill Climb (Corrida) -->
+            <article class="card" data-category="corrida">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="hillclimb">♥</button>
+                <img src="https://images.unsplash.com/photo-1599939571322-792a326991f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Hill Climb">
+                <div class="card-content">
+                    <span class="card-category">Corrida</span>
+                    <h3 class="card-title">Hill Climb Racing</h3>
+                    <button class="btn-buy" onclick="playGame('hillclimb')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 12: Sonic (Aventura) -->
+            <article class="card" data-category="aventura">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="sonic">♥</button>
+                <img src="https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Sonic">
+                <div class="card-content">
+                    <span class="card-category">Aventura</span>
+                    <h3 class="card-title">Sonic the Hedgehog</h3>
+                    <button class="btn-buy" onclick="playGame('sonic')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 13: Tower Defense (Estratégia) -->
+            <article class="card" data-category="estrategia">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="tower">♥</button>
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Tower Defense">
+                <div class="card-content">
+                    <span class="card-category">Estratégia</span>
+                    <h3 class="card-title">Tower Defense</h3>
+                    <button class="btn-buy" onclick="playGame('tower')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 14: Shadow Fighter (Luta) -->
+            <article class="card" data-category="luta">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="fighter">♥</button>
+                <img src="https://images.unsplash.com/photo-1611996575749-79a3a250f948?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Shadow Fighter">
+                <div class="card-content">
+                    <span class="card-category">Luta</span>
+                    <h3 class="card-title">Shadow Fighter</h3>
+                    <button class="btn-buy" onclick="playGame('fighter')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 15: World Cup Penalty (Esportes) -->
+            <article class="card" data-category="esportes">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="penalty">♥</button>
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Penalty">
+                <div class="card-content">
+                    <span class="card-category">Esportes</span>
+                    <h3 class="card-title">World Cup Penalty</h3>
+                    <button class="btn-buy" onclick="playGame('penalty')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 16: Alien Invasion (Tiro) -->
+            <article class="card" data-category="tiro">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="alien">♥</button>
+                <img src="https://images.unsplash.com/photo-1632213702844-1e0606d7e08f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Alien">
+                <div class="card-content">
+                    <span class="card-category">Tiro</span>
+                    <h3 class="card-title">Alien Invasion</h3>
+                    <button class="btn-buy" onclick="playGame('alien')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 17: Pocket Quest (RPG) -->
+            <article class="card" data-category="rpg">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="pocket">♥</button>
+                <img src="https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="RPG">
+                <div class="card-content">
+                    <span class="card-category">RPG</span>
+                    <h3 class="card-title">Pocket Quest</h3>
+                    <button class="btn-buy" onclick="playGame('pocket')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <!-- Jogo 18: Tetris Retro (Puzzle) -->
+            <article class="card" data-category="puzzle">
+                <button class="like-btn" onclick="toggleLike(this)" data-id="tetris">♥</button>
+                <img src="https://images.unsplash.com/photo-1632213702844-1e0606d7e08f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Tetris">
+                <div class="card-content">
+                    <span class="card-category">Puzzle</span>
+                    <h3 class="card-title">Tetris Retro</h3>
+                    <button class="btn-buy" onclick="playGame('tetris')">Jogar Agora</button>
+                </div>
+            </article>
+
+            <div id="noResults" style="display: none; grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-dim); font-size: 1.2rem;">Nenhum jogo encontrado nesta categoria.</div>
+        </div>
+    </main>
+
+    <!-- AREA DO PLAYER (Overlay) -->
+    <div id="gameViewer" class="game-viewer">
+        <div class="game-toolbar">
+            <span class="active-game-title" id="activeGameTitle">Nome do Jogo</span>
+            <div class="controls">
+                <button class="btn-control" id="btnOpenNewTab" style="margin-right: 10px;">↗ Abrir Janela</button>
+                <button class="btn-control" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
+                <button class="btn-control" onclick="closeGame()" style="border-color: var(--accent); color: var(--accent);">✖ Sair</button>
+            </div>
+        </div>
+        <div class="game-frame-container">
+        </div>
+    </div>
+
+    <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <div id="toast">Favorito!</div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+            <a href="#">Discord</a>
+        </div>
+        <div class="newsletter">
+            <p style="margin-bottom: 10px; color: var(--text-dim);">Assine nossa Newsletter</p>
+            <input type="email" placeholder="Seu melhor e-mail">
+            <button class="btn-cta" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Assinar</button>
+        </div>
+        <p style="margin-top: 2rem; color: var(--text-dim); font-size: 0.8rem;">&copy; 2026 Flash Games 2.0. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // BANCO DE DADOS DE JOGOS (Links funcionais de embed)
+        const gamesDB = {
+            'mario': { title: 'Super Mario Bros', url: 'https://scratch.mit.edu/projects/embed/328362486/' },
+            'geo': { title: 'Geometry Dash', url: 'https://scratch.mit.edu/projects/embed/105500895/' },
+            'flappy': { title: 'Flappy Bird', url: 'https://scratch.mit.edu/projects/embed/17392646/' },
+            'kart': { title: 'Kart Racing', url: 'https://scratch.mit.edu/projects/embed/56083377/' },
+            'hextris': { title: 'Hextris', url: 'https://hextris.github.io/hextris/' },
+            'minecraft': { title: 'Paper Minecraft', url: 'https://scratch.mit.edu/projects/embed/10128407/' },
+            'stickman': { title: 'Stickman Fighter', url: 'https://scratch.mit.edu/projects/embed/188588321/' },
+            'agario': { title: 'Agar.io Clone', url: 'https://scratch.mit.edu/projects/embed/72102836/' },
+            // Novos Jogos
+            'pacman': { title: 'Pacman Classic', url: 'https://scratch.mit.edu/projects/embed/114131557/' },
+            'game2048': { title: '2048 Game', url: 'https://play2048.co/' },
+            'hillclimb': { title: 'Hill Climb Racing', url: 'https://scratch.mit.edu/projects/embed/107711202/' },
+            'sonic': { title: 'Sonic the Hedgehog', url: 'https://scratch.mit.edu/projects/embed/132535031/' },
+            'tower': { title: 'Tower Defense', url: 'https://scratch.mit.edu/projects/embed/15174092/' },
+            'fighter': { title: 'Shadow Fighter', url: 'https://scratch.mit.edu/projects/embed/188588321/' },
+            'penalty': { title: 'World Cup Penalty', url: 'https://scratch.mit.edu/projects/embed/115456381/' },
+            'alien': { title: 'Alien Invasion', url: 'https://scratch.mit.edu/projects/embed/23607062/' },
+            'pocket': { title: 'Pocket Quest', url: 'https://scratch.mit.edu/projects/embed/242138924/' },
+            'tetris': { title: 'Tetris Retro', url: 'https://scratch.mit.edu/projects/embed/378216335/' }
+        };
+
+        const gameViewer = document.getElementById('gameViewer');
+        const activeGameTitle = document.getElementById('activeGameTitle');
+
+        // Inicializa Likes salvos ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLikes = JSON.parse(localStorage.getItem('flashGamesLikes')) || [];
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                if (savedLikes.includes(btn.getAttribute('data-id'))) btn.classList.add('liked');
+            });
+        });
+
+        // Função para Abrir o Jogo
+        function playGame(gameKey) {
+            const game = gamesDB[gameKey];
+            if (game) {
+                activeGameTitle.innerText = game.title;
+                
+                // Injeta o iframe do zero para garantir o carregamento
+                const container = document.querySelector('.game-frame-container');
+                
+                // Configura botão de Nova Aba
+                document.getElementById('btnOpenNewTab').onclick = () => window.open(game.url, '_blank');
+
+                container.innerHTML = `
+                    <div class="loader-text" style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, #f8fafc 25%, #e2e8f0 50%, #f8fafc 75%); background-size: 200% 100%; animation: pulse 1.5s infinite; display:flex; align-items:center; justify-content:center; color: #000; font-weight:bold; z-index:5;">🎮 Carregando...</div>
+                    <iframe src="${game.url}" 
+                            allow="autoplay; fullscreen; gamepad; gyroscope; accelerometer; wake-lock" 
+                            loading="lazy"
+                            scrolling="no"
+                            style="width:100%; height:100%; border:none; position:relative; z-index:10;">
+                    </iframe>`;
+
+                gameViewer.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Evita rolar a página de trás
+            } else {
+                alert('Erro ao carregar o jogo. Tente outro.');
+            }
+        }
+
+        // Função para Fechar o Jogo
+        function closeGame() {
+            gameViewer.style.display = 'none';
+            document.querySelector('.game-frame-container').innerHTML = ''; // Destroi o jogo para parar o som
+            document.body.style.overflow = 'auto'; // Devolve a rolagem
+        }
+
+        // Função Tela Cheia
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                gameViewer.requestFullscreen().catch(err => {
+                    alert(`Erro ao tentar tela cheia: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Lógica da Busca
+        const searchInput = document.getElementById('searchInput');
+        const productGrid = document.getElementById('productGrid');
+        const cards = productGrid.getElementsByClassName('card');
+
+        searchInput.addEventListener('input', function() {
+            const filter = searchInput.value.toLowerCase();
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].querySelector('.card-title');
+                const txtValue = title.textContent || title.innerText;
+                
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        });
+
+        // Lógica das Abas
+        function filterCategory(category) {
+            // Remove ativo de todos
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Adiciona ativo no clicado (visual)
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // Filtra os cartões
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'todos' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Sistema de Likes
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            
+            // Feedback Visual
+            const isLiked = btn.classList.contains('liked');
+            const toast = document.getElementById('toast');
+            if(toast) {
+                toast.innerText = isLiked ? "Adicionado aos Favoritos! ♥" : "Removido dos Favoritos.";
+                toast.className = "show";
+                setTimeout(() => { 
+                    toast.className = toast.className.replace("show", ""); 
+                }, 2000);
+            }
+        }
+
+        // Botão Voltar ao Topo
+        window.addEventListener('scroll', () => {{
+  "name": "Flash Games 2.0",
+  "short_name": "FlashGames",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#facc15",
+  "description": "O legado dos jogos flash agora no seu bolso.",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/686/686589.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+            const btn = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+
+        // Animação Pulse para o Loader
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `@keyframes pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }`;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
